@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chá de Bebê do Murilo 🐻</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE6;
+    --red: #C0392B;
+    --red-light: #D95F4B;
+    --blue: #5B8DB8;
+    --blue-light: #7BAFD4;
+    --dark: #3A2A2A;
+    --stripe-blue: rgba(91,141,184,0.25);
+    --stripe-red: rgba(192,57,43,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* STRIPES BACKGROUND */
+  .stripes-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 18px,
+        var(--stripe-blue) 18px,
+        var(--stripe-blue) 24px,
+        transparent 24px,
+        transparent 42px,
+        var(--stripe-red) 42px,
+        var(--stripe-red) 46px,
+        transparent 46px,
+        transparent 68px
+      );
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* HERO CARD */
+  .hero {
+    background: var(--cream);
+    border-radius: 6px;
+    padding: 40px 36px 36px;
+    text-align: center;
+    position: relative;
+    margin-bottom: 36px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  /* Decorative border replicating the template */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 3px solid var(--red);
+    border-radius: 40px 6px 40px 6px / 6px 40px 6px 40px;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1.5px solid var(--red-light);
+    border-radius: 36px 4px 36px 4px / 4px 36px 4px 36px;
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .bear-emoji {
+    font-size: 52px;
+    margin-bottom: 8px;
+    display: block;
+    animation: floatBear 3s ease-in-out infinite;
+  }
+  @keyframes floatBear {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .hero-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+
+  .hero-script {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(36px, 8vw, 52px);
+    color: var(--blue);
+    line-height: 1.1;
+    display: block;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 12vw, 72px);
+    font-weight: 900;
+    color: var(--red);
+    letter-spacing: 2px;
+    line-height: 1;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .hero-msg {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--dark);
+    font-weight: 300;
+    max-width: 380px;
+    margin: 0 auto 24px;
+  }
+
+  /* INFO CARD */
+  .info-card {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    margin-top: 20px;
+    border-top: 1px solid rgba(192,57,43,0.2);
+    padding-top: 20px;
+  }
+  .info-item {
+    flex: 1;
+    text-align: center;
+    padding: 0 12px;
+  }
+  .info-item + .info-item {
+    border-left: 1px solid rgba(192,57,43,0.2);
+  }
+  .info-icon { font-size: 20px; margin-bottom: 4px; display: block; }
+  .info-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 400;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .info-value {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.4;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .section-title h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .section-title p {
+    font-size: 12px;
+    color: var(--red);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  /* INSTRUCTION BOX */
+  .instruction-box {
+    background: white;
+    border-left: 4px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #555;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .instruction-box strong { color: var(--red); }
+
+  /* CATEGORIES */
+  .category {
+    margin-bottom: 28px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--red-light);
+  }
+  .category-icon { font-size: 20px; }
+  .category-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .category-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 1px;
+    background: rgba(91,141,184,0.1);
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  /* GIFT ITEMS */
+  .gift-item {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+    position: relative;
+  }
+
+  .gift-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: var(--blue-light);
+  }
+
+  .gift-item.reserved {
+    background: #f0f7ff;
+    border-color: var(--blue);
+    opacity: 0.85;
+  }
+
+  .gift-item.reserved:hover { transform: none; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+
+  .gift-qty {
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .gift-item.reserved .gift-qty { background: var(--blue); }
+
+  .gift-info { flex: 1; }
+  .gift-name {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+  .gift-item.reserved .gift-name {
+    color: var(--blue);
+    text-decoration: line-through;
+    text-decoration-color: rgba(91,141,184,0.5);
+  }
+
+  .gift-reserved-by {
+    font-size: 11px;
+    color: var(--blue);
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .gift-note {
+    font-size: 11px;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  .reserve-btn {
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11.5px;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .reserve-btn:hover { background: var(--red-light); transform: scale(1.04); }
+
+  .unreserve-btn {
+    background: transparent;
+    color: var(--blue);
+    border: 1.5px solid var(--blue);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .unreserve-btn:hover { background: rgba(91,141,184,0.1); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 32px 28px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    position: relative;
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-bear { font-size: 40px; text-align: center; display: block; margin-bottom: 12px; }
+  .modal h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: var(--blue);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .modal-item-name {
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .modal label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--red);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .modal input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid rgba(192,57,43,0.2);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Lato', sans-serif;
+    background: white;
+    color: var(--dark);
+    outline: none;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .modal input:focus { border-color: var(--blue); }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-confirm {
+    flex: 1;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 14px;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-confirm:hover { background: var(--red-light); }
+
+  .btn-cancel {
+    background: transparent;
+    color: #999;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 13px;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-cancel:hover { border-color: #bbb; color: #666; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(192,57,43,0.15);
+  }
+  .footer-bear { font-size: 28px; }
+  .footer-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    color: var(--blue);
+    margin-top: 6px;
+  }
+  .footer-sub {
+    font-size: 11px;
+    color: #bbb;
+    margin-top: 4px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+  .progress-label span:first-child { font-weight: 400; }
+  .progress-label span:last-child { color: var(--blue); font-weight: 700; }
+  .progress-bar {
+    height: 8px;
+    background: rgba(91,141,184,0.15);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--blue-light));
+    border-radius: 20px;
+    transition: width 0.5s ease;
+  }
+
+  /* TABLE OF CONTENTS */
+  .toc {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .toc-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .toc-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    background: var(--cream);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 12.5px;
+    font-weight: 400;
+    border: 1.5px solid transparent;
+    transition: all 0.18s ease;
+    line-height: 1.2;
+  }
+  .toc-link:hover {
+    border-color: var(--blue-light);
+    color: var(--blue);
+    background: #f0f7ff;
+    transform: translateY(-1px);
+  }
+  .toc-link-icon { font-size: 15px; flex-shrink: 0; }
+
+  /* TWO COLUMN LAYOUT */
+  .gift-list-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 600px) {
+    .gift-list-grid { grid-template-columns: 1fr; gap: 0; }
+    .toc-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .page-wrapper { padding: 20px 14px 50px; }
+    .hero { padding: 32px 24px 28px; }
+    .info-card { flex-direction: column; gap: 12px; }
+    .info-item + .info-item { border-left: none; border-top: 1px solid rgba(192,57,43,0.2); padding-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stripes-bg"></div>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="bear-emoji">🐻</span>
+    <div class="hero-subtitle">Sejam bem-vindos ao</div>
+    <span class="hero-script">chá de bebê do</span>
+    <span class="hero-name">MURILO</span>
+
+    <p class="hero-msg">
+      Ainda estou no forninho, mas cá entre nós... já ouço tudo! 🤫<br><br>
+      Meus pais estão contando os dias (e as horas, e os minutos) para me conhecer.
+      E enquanto eu me preparo aqui dentro, eles estão lá fora preparando o mundo para me receber —
+      com muito amor, um pouquinho de desespero, e uma listinha de coisas que vão me ajudar
+      nessa grande aventura chamada vida.<br><br>
+      Vocês não precisavam trazer nada além do carinho. Mas já que vieram até aqui... 😄
+    </p>
+
+    <div class="info-card">
+      <div class="info-item">
+        <span class="info-icon">📅</span>
+        <span class="info-label">Quando</span>
+        <span class="info-value">11 de abril de 2026<br>às 16h</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <span class="info-label">Onde</span>
+        <span class="info-value">Rua Itapemirum, 550<br>Vila Andrade</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">👨‍👩‍👶</span>
+        <span class="info-label">Família</span>
+        <span class="info-value">Roberta & Murilo<br>aguardando o Murilo Filho 🧡</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTA -->
+  <div class="section-title">
+    <h2>lista de presentes</h2>
+    <p>Reserve o seu antes que alguém pegue 😉</p>
+  </div>
+
+  <div class="instruction-box">
+    <strong>Como funciona?</strong> Clique em <strong>"Reservar"</strong> no presente que você quer dar, coloque seu nome e pronto! O item fica marcado para você. Você pode comprar <strong>em qualquer loja</strong>, física ou online — o que importa é o amor embutido na embalagem 🎁
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-title">Ir direto para a categoria</div>
+    <div class="toc-grid" id="toc-grid"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>Presentes reservados</span>
+      <span id="progress-text">0 de 0</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div id="gift-list"></div>
+
+  <div class="footer">
+    <div class="footer-bear">🐻</div>
+    <div class="footer-text">Até já, com todo o amor do mundo!</div>
+    <div class="footer-sub">Mamãe Roberta, Papai Murilo e o pequeno Murilo Filho 🧡</div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <span class="modal-bear">🎁</span>
+    <h3>Que presente lindo!</h3>
+    <p class="modal-item-name" id="modal-item-name"></p>
+    <label for="reserve-name">Seu nome</label>
+    <input type="text" id="reserve-name" placeholder="Como posso te chamar?" autocomplete="off">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="confirmReserve()">Reservar! 🐻</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Expande itens com qty > 1 em entradas individuais com IDs únicos
+function expandItems(items) {
+  const result = [];
+  items.forEach(item => {
+    for (let i = 0; i < item.qty; i++) {
+      result.push({ id: `${item.id}_${i}`, name: item.name });
+    }
+  });
+  return result;
+}
+
+const categories = [
+  {
+    name: "Roupinhas", icon: "👕",
+    items: expandItems([
+      { id: 12, name: "Saída de maternidade", qty: 1 },
+      { id: 13, name: "Macacões tamanho RN", qty: 6 },
+      { id: 14, name: "Bodies manga longa RN", qty: 6 },
+      { id: 15, name: "Bodies manga longa P", qty: 6 },
+      { id: 16, name: "Bodies manga longa M", qty: 1 },
+      { id: 17, name: "Bodies manga longa G", qty: 1 },
+      { id: 18, name: "Culotes (mijão) RN", qty: 6 },
+      { id: 19, name: "Culotes (mijão) P", qty: 6 },
+      { id: 20, name: "Culotes (mijão) M", qty: 1 },
+      { id: 21, name: "Culotes (mijão) G", qty: 4 },
+      { id: 22, name: "Bodies manga curta RN", qty: 6 },
+      { id: 23, name: "Bodies manga curta P", qty: 6 },
+      { id: 24, name: "Bodies manga curta M", qty: 4 },
+      { id: 25, name: "Bodies manga curta G", qty: 4 },
+      { id: 26, name: "Casaquinhos tamanho RN", qty: 2 },
+      { id: 27, name: "Casaquinhos tamanho P", qty: 4 },
+      { id: 28, name: "Conjuntos body/culote P", qty: 6 },
+      { id: 29, name: "Conjuntos body/culote M", qty: 6 },
+      { id: 30, name: "Conjuntos body/culote G", qty: 6 },
+      { id: 31, name: "Kit Bodies RN", qty: 6 },
+      { id: 32, name: "Kit Bodies P", qty: 6 },
+      { id: 33, name: "Kit Bodies M", qty: 6 },
+      { id: 34, name: "Kit Bodies G", qty: 6 },
+      { id: 35, name: "Kit culotes RN", qty: 6 },
+      { id: 36, name: "Kit culotes P", qty: 6 },
+      { id: 37, name: "Kit culotes M", qty: 6 },
+      { id: 38, name: "Kit culotes G", qty: 6 },
+      { id: 39, name: "Pares de meia", qty: 6 },
+      { id: 40, name: "Sapatinhos", qty: 4 },
+      { id: 41, name: "Luvas", qty: 2 },
+      { id: 42, name: "Toucas", qty: 2 },
+      { id: 43, name: "Conjunto Bebê P", qty: 3 },
+      { id: 44, name: "Conjunto Bebê M", qty: 3 },
+      { id: 45, name: "Conjunto Bebê G", qty: 3 },
+      { id: 46, name: "Conjunto Bebê GG", qty: 3 },
+      { id: 47, name: "Macacões tamanho P", qty: 5 },
+      { id: 48, name: "Macacões tamanho M", qty: 4 },
+      { id: 49, name: "Macacões tamanho G", qty: 4 },
+      { id: 50, name: "Casaquinhos tamanho M", qty: 2 },
+      { id: 51, name: "Casaquinhos tamanho G", qty: 1 },
+      { id: 52, name: "Conjuntos body/culote RN", qty: 4 },
+    ])
+  },
+  {
+    name: "Higiene", icon: "🧴",
+    items: expandItems([
+      { id: 53, name: "Pacote fralda descartável RN", qty: 4 },
+      { id: 54, name: "Pacote fralda descartável P", qty: 4 },
+      { id: 55, name: "Pacote fralda descartável M", qty: 6 },
+      { id: 56, name: "Pacote fralda descartável G", qty: 4 },
+      { id: 57, name: "Fralda de tecido", qty: 3 },
+      { id: 58, name: "Pacote de lenço umedecido", qty: 6 },
+      { id: 59, name: "Pacote de algodão", qty: 6 },
+      { id: 62, name: "Shampoo", qty: 1 },
+      { id: 63, name: "Condicionador", qty: 1 },
+      { id: 64, name: "Hidratante", qty: 1 },
+      { id: 65, name: "Sabonete líquido", qty: 4 },
+      { id: 67, name: "Óleo", qty: 2 },
+      { id: 68, name: "Massageador de gengiva", qty: 1 },
+      { id: 70, name: "Garrafa térmica para higiene", qty: 1 },
+      { id: 72, name: "Kit escova e pente", qty: 1 },
+    ])
+  },
+  {
+    name: "Quarto", icon: "🛏️",
+    items: expandItems([
+      { id: 1, name: "Manta", qty: 3 },
+      { id: 2, name: "Cobertor de berço", qty: 2 },
+      { id: 4, name: "Blanket (naninha)", qty: 1 },
+      { id: 5, name: "Ninho de berço", qty: 1 },
+      { id: 8, name: "Cueiro", qty: 2 },
+      { id: 9, name: "Edredom", qty: 2 },
+      { id: 10, name: "Cobertor de enrolar", qty: 1 },
+      { id: 11, name: "Mosquiteiro", qty: 1 },
+    ])
+  },
+  {
+    name: "Para mamãe", icon: "💙",
+    items: expandItems([
+      { id: 84, name: "Potes para congelar leite materno", qty: 1 },
+    ])
+  },
+  {
+    name: "Alimentação", icon: "🍼",
+    items: expandItems([
+      { id: 73, name: "Escorredor de mamadeiras", qty: 1 },
+      { id: 74, name: "Escova para mamadeiras", qty: 1 },
+      { id: 75, name: "Alimentador", qty: 1 },
+      { id: 76, name: "Cadeira para alimentação", qty: 1 },
+      { id: 77, name: "Mamadeira pequena", qty: 2 },
+      { id: 78, name: "Mamadeira média", qty: 1 },
+      { id: 79, name: "Mamadeira grande", qty: 1 },
+      { id: 80, name: "Copo Transição", qty: 1 },
+      { id: 81, name: "Prato para papinha", qty: 2 },
+      { id: 82, name: "Jogo de talher", qty: 1 },
+      { id: 83, name: "Porta leite em pó", qty: 1 },
+    ])
+  },
+  {
+    name: "Banho e Toalete", icon: "🛁",
+    items: expandItems([
+      { id: 99, name: "Banheira completa", qty: 1 },
+      { id: 100, name: "Rede / almofada para banho", qty: 1 },
+      { id: 101, name: "Toalha", qty: 6 },
+      { id: 102, name: "Toalha fralda", qty: 3 },
+      { id: 103, name: "Trocador", qty: 1 },
+      { id: 104, name: "Termômetro para banho", qty: 1 },
+      { id: 105, name: "Ofurô", qty: 1 },
+      { id: 106, name: "Brinquedo de banho", qty: 3 },
+    ])
+  },
+  {
+    name: "Passeio", icon: "🚗",
+    items: expandItems([
+      { id: 85, name: "Bebê conforto (cadeirinha para carro)", qty: 1 },
+      { id: 87, name: "Sacola para roupinhas", qty: 1 },
+      { id: 88, name: "Sacola pequena (frasqueira)", qty: 1 },
+      { id: 89, name: "Canguru/sling", qty: 1 },
+      { id: 90, name: "Apoio para cabeça", qty: 1 },
+      { id: 91, name: "Jogo de lençol para carrinho", qty: 3 },
+      { id: 93, name: "Travesseiro antirrefluxo para carrinho", qty: 1 },
+      { id: 94, name: "Capa de chuva para carrinho", qty: 1 },
+      { id: 95, name: "Trocador avulso de bolsa", qty: 1 },
+      { id: 96, name: "Protetor solar para carro", qty: 1 },
+      { id: 97, name: "Espelho retrovisor para carro", qty: 1 },
+      { id: 98, name: "Kit de bolsas", qty: 1 },
+    ])
+  },
+  {
+    name: "Diversos", icon: "⭐",
+    items: expandItems([
+      { id: 107, name: "Aspirador nasal", qty: 1 },
+      { id: 109, name: "Babá eletrônica", qty: 1 },
+      { id: 110, name: "Conta gotas", qty: 1 },
+      { id: 111, name: "Chupeta fase 1", qty: 2 },
+      { id: 112, name: "Chupeta fase 2", qty: 2 },
+      { id: 113, name: "Prendedor de chupeta", qty: 2 },
+      { id: 114, name: "Porta chupeta", qty: 2 },
+      { id: 115, name: "Mordedor", qty: 1 },
+      { id: 116, name: "Chocalho", qty: 2 },
+      { id: 117, name: "Tapete de atividades", qty: 1 },
+      { id: 118, name: "Cadeirinha de descanso", qty: 1 },
+      { id: 120, name: "Livro diário do bebê", qty: 1 },
+    ])
+  },
+];
+
+// Load reservations from localStorage
+function loadReservations() {
+  try {
+    return JSON.parse(localStorage.getItem('murilo_reservations') || '{}');
+  } catch(e) { return {}; }
+}
+
+function saveReservations(data) {
+  localStorage.setItem('murilo_reservations', JSON.stringify(data));
+}
+
+let reservations = loadReservations();
+let currentItemId = null;
+
+function buildToc() {
+  const tocGrid = document.getElementById('toc-grid');
+  tocGrid.innerHTML = '';
+  categories.forEach(cat => {
+    const slug = cat.name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+    const a = document.createElement('a');
+    a.className = 'toc-link';
+    a.href = '#cat-' + slug;
+    a.innerHTML = `<span class="toc-link-icon">${cat.icon}</span>${cat.name}`;
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.getElementById('cat-' + slug);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    tocGrid.appendChild(a);
+  });
+}
+
+function buildList() {
+  const container = document.getElementById('gift-list');
+  container.innerHTML = '';
+
+  // Pares de colunas equilibrados por número de itens expandidos:
+  // Coluna 1: Roupinhas (172) | Coluna 2: Higiene (45) + Quarto (13) + Para mamãe (1)
+  // Coluna 1: Alimentação (13) + Banho (17) | Coluna 2: Passeio (14) + Diversos (17)
+  const columnPairs = [
+    [ ["Roupinhas"], ["Higiene", "Quarto", "Para mamãe"] ],
+    [ ["Alimentação", "Banho e Toalete"], ["Passeio", "Diversos"] ],
+  ];
+
+  const catMap = {};
+  categories.forEach(cat => { catMap[cat.name] = cat; });
+
+  columnPairs.forEach(pair => {
+    const row = document.createElement('div');
+    row.className = 'gift-list-grid';
+
+    pair.forEach(colCats => {
+      const col = document.createElement('div');
+      colCats.forEach(catName => {
+        const cat = catMap[catName];
+        if (!cat) return;
+        const slug = cat.name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+        const div = document.createElement('div');
+        div.className = 'category';
+        div.id = 'cat-' + slug;
+
+        const reservedItems = cat.items.filter(item => reservations[item.id]);
+
+        div.innerHTML = `
+          <div class="category-header">
+            <span class="category-icon">${cat.icon}</span>
+            <span class="category-name">${cat.name}</span>
+            <span class="category-count">${reservedItems.length}/${cat.items.length} reservados</span>
+          </div>
+        `;
+
+        cat.items.forEach(item => {
+          const isReserved = !!reservations[item.id];
+          const reservedBy = reservations[item.id];
+
+          const itemEl = document.createElement('div');
+          itemEl.className = 'gift-item' + (isReserved ? ' reserved' : '');
+          itemEl.innerHTML = `
+            <div class="gift-info">
+              <div class="gift-name">${item.name}</div>
+              ${isReserved ? `<div class="gift-reserved-by">✓ Reservado por ${reservedBy}</div>` : ''}
+            </div>
+            ${isReserved
+              ? `<button class="unreserve-btn" onclick="unreserve('${item.id}', event)">Liberar</button>`
+              : `<button class="reserve-btn" onclick="openModal('${item.id}', '${item.name.replace(/'/g,"\\'")}')">Reservar</button>`
+            }
+          `;
+          div.appendChild(itemEl);
+        });
+
+        col.appendChild(div);
+      });
+      row.appendChild(col);
+    });
+
+    container.appendChild(row);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = categories.reduce((acc, cat) => acc + cat.items.length, 0);
+  const reserved = Object.keys(reservations).length;
+  const pct = total ? (reserved / total * 100) : 0;
+  document.getElementById('progress-text').textContent = `${reserved} de ${total}`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function openModal(id, name) {
+  currentItemId = id;
+  document.getElementById('modal-item-name').textContent = name;
+  document.getElementById('reserve-name').value = '';
+  document.getElementById('modal').classList.add('active');
+  setTimeout(() => document.getElementById('reserve-name').focus(), 100);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  currentItemId = null;
+}
+
+function confirmReserve() {
+  const name = document.getElementById('reserve-name').value.trim();
+  if (!name) {
+    document.getElementById('reserve-name').focus();
+    document.getElementById('reserve-name').style.borderColor = 'var(--red)';
+    return;
+  }
+  reservations[currentItemId] = name;
+  saveReservations(reservations);
+  closeModal();
+  buildList();
+}
+
+function unreserve(id, e) {
+  e.stopPropagation();
+  if (confirm('Tem certeza que deseja liberar? Alguém já pode ter baseado seu presente nessa seleção, então tenha certeza de liberar esse presente antes de prosseguir.')) {
+    delete reservations[id];
+    saveReservations(reservations);
+    buildList();
+  }
+}
+
+// Close modal on overlay click
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Enter key on input
+document.getElementById('reserve-name').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') confirmReserve();
+  this.style.borderColor = '';
+});
+
+buildToc();
+buildList();
+</script>
+</body>
+</html>
